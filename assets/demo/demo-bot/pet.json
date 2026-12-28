@@ -1,0 +1,25 @@
+{
+  "id": "demo-bot",
+  "displayName": "Demo Bot",
+  "category": "robots",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "celebration": {
+    "spritesheetPath": "celebration.webp",
+    "frames": 8,
+    "fps": 12,
+    "line": "BOOP!"
+  },
+  "behaviorProfile": {
+    "estilo": "andar",
+    "gestos": [
+      "pular",
+      "girar",
+      "espreguicar"
+    ],
+    "velocidade": 1.0,
+    "altura_pulo": 26.0,
+    "frequencia_gesto": 1.1,
+    "fala": "BOOP!"
+  }
+}

@@ -1,0 +1,46 @@
+# Build artifacts
+/target/
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.obj
+*.res
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Environment and local secrets
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Editor and IDE folders
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.suo
+*.user
+
+# Local workspace and scratch tooling
+.claude/
+.agents/
+.desktop-pets/
+scratch/
+
+# Local archives and unbundled assets
+*.zip
+*.tar.gz
+*.7z

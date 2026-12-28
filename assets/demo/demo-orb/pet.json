@@ -1,0 +1,25 @@
+{
+  "id": "demo-orb",
+  "displayName": "Demo Orb",
+  "category": "geometric",
+  "spriteVersionNumber": 2,
+  "spritesheetPath": "spritesheet.webp",
+  "celebration": {
+    "spritesheetPath": "celebration.webp",
+    "frames": 8,
+    "fps": 12,
+    "line": "PING!"
+  },
+  "behaviorProfile": {
+    "estilo": "voar",
+    "gestos": [
+      "aura",
+      "girar",
+      "espreguicar"
+    ],
+    "velocidade": 1.15,
+    "altura_pulo": 24.0,
+    "frequencia_gesto": 1.0,
+    "fala": "PING!"
+  }
+}

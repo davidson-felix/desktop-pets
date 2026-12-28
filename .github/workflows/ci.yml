@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CI: "true"
+
+jobs:
+  check:
+    name: Check & Clippy
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run cargo check
+        run: cargo check --locked --all-targets
+
+      - name: Run cargo clippy
+        run: cargo clippy --locked --all-targets
+
+  test:
+    name: Unit & Integration Tests
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run test suite (headless-safe)
+        run: cargo test --locked
+
+  build:
+    name: Release Build & Smoke Validation
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binary
+        run: cargo build --locked --release
+
+      - name: Verify CLI version and demo asset validation
+        shell: pwsh
+        run: |
+          $exe = "target/release/desktop-pets.exe"
+          & $exe --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($asset in @("assets/demo/demo-bot", "assets/demo/demo-orb")) {
+            & $exe validate-pet --json $asset
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $size = (Get-Item $exe).Length
+          Write-Host "Release binary size: $size bytes"
